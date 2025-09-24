@@ -51,6 +51,9 @@ cfg_if::cfg_if! {
     } else if #[cfg(target_arch = "mips")] {
         mod mips;
         pub type ThreadInfo = mips::ThreadInfoMips;
+    } else if #[cfg(target_arch = "riscv64")] {
+        mod riscv64;
+        pub type ThreadInfo = riscv64::ThreadInfoRiscv64;
     }
 }
 

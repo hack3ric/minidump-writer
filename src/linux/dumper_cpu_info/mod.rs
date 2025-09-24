@@ -20,6 +20,13 @@ cfg_if::cfg_if! {
     {
         pub mod arm;
         pub use arm as imp;
+    } else if #[cfg(any(
+        target_arch = "riscv32",
+        target_arch = "riscv64",
+    ))]
+    {
+        pub mod riscv;
+        pub use riscv as imp;
     }
 }
 
